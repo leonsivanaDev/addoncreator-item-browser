@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "mojang_item_browser",
+  "name": "Explorador de objetos Mojang",
+  "version": "1.0.0",
+  "blocks": [{"id":"give_from_catalog","base":"giveItem","label":"dar objeto del catálogo","color":"#327B73"}],
+  "parameterTypes": [{
+    "id":"online_items","base":"item_id","label":"Objeto · catálogo de Mojang","storage":"text","allowCustom":true,"layout":"grid","showIcons":true,"icon":"◇",
+    "help":"Busca identificadores del repositorio oficial de Mojang. Las imágenes disponibles se consultan en su atlas de texturas.",
+    "example":"minecraft:diamond",
+    "remote": {
+      "url":"https://api.github.com/repos/Mojang/bedrock-samples/contents/metadata/vanilladata_modules/mojang-items.json?ref=15701fa9c13923f12662984c32c124327e40e3d3",
+      "itemsPath":"data_items","idPath":"command_name",
+      "categories":[{"contains":"_sword","label":"Combate"},{"contains":"_helmet","label":"Armaduras"},{"contains":"_chestplate","label":"Armaduras"},{"contains":"_leggings","label":"Armaduras"},{"contains":"_boots","label":"Armaduras"},{"contains":"_pickaxe","label":"Herramientas"},{"contains":"_axe","label":"Herramientas"},{"contains":"_shovel","label":"Herramientas"},{"contains":"_hoe","label":"Herramientas"},{"contains":"_spawn_egg","label":"Criaturas"},{"contains":"_ingot","label":"Materiales"},{"contains":"diamond","label":"Materiales"},{"contains":"apple","label":"Alimentos"},{"contains":"bread","label":"Alimentos"},{"contains":"_boat","label":"Transporte"}],
+      "images":{"url":"https://api.github.com/repos/Mojang/bedrock-samples/contents/resource_pack/textures/item_texture.json?ref=15701fa9c13923f12662984c32c124327e40e3d3","itemsPath":"texture_data","valuePath":"textures","baseUrl":"https://raw.githubusercontent.com/Mojang/bedrock-samples/15701fa9c13923f12662984c32c124327e40e3d3/resource_pack/"}
+    }
+  }],
+  "fieldBindings":[{"operation":"giveItem","index":0,"semanticType":"online_items"},{"operation":"recipeIngredient","index":0,"semanticType":"online_items"},{"operation":"onItemUse","index":0,"semanticType":"online_items"}]
+}
